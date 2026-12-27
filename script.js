@@ -529,13 +529,13 @@ vec3 dye(vec3 linCol, vec3 targetTint, float mixAmt, float emissiveMask, vec2 tU
         block.append(
           createRow('01 KYK Yemek', 'kykyemek.vercel.app (Mobil Öncelikli)', 'accent'),
           createRow('02 ChronoCraft', 'github.com/ArdaaaU/chronocraft-neural-chronograph (R3F/GLSL)', 'accent'),
-          createRow('03 CoreMax', 'coremaxtech.vercel.app (E-Ticaret Vitrini)'),
-          createRow('04 My-PcWiki', 'ardaaau.github.io/my-pcwiki (Donanım Wiki)', 'accent'),
-          createRow('05 Turnuva', 'turnuvaagac.vercel.app (Supabase Realtime)'),
-          createRow('06 ASCII Knight', 'ascii-knight.vercel.app (60 FPS Canvas & Audio)'),
-          createRow('07 RigCheck', 'github.com/ArdaaaU/RigCheack (PC Builder & Supabase)'),
-          createRow('08 Cyber Shield', 'siberzorbalik.vercel.app (WCAG UI/UX)'),
-          createRow('09 Valkyrie X-09', 'ardaaau.github.io/valkyrie-x09 (WebGL2 & GLSL)', 'accent')
+          createRow('03 Valkyrie X-09', 'ardaaau.github.io/valkyrie-x09 (WebGL2 & GLSL)', 'accent'),
+          createRow('04 CoreMax', 'coremaxtech.vercel.app (E-Ticaret Vitrini)'),
+          createRow('05 My-PcWiki', 'ardaaau.github.io/my-pcwiki (Donanım Wiki)', 'accent'),
+          createRow('06 Turnuva', 'turnuvaagac.vercel.app (Supabase Realtime)'),
+          createRow('07 ASCII Knight', 'ascii-knight.vercel.app (60 FPS Canvas & Audio)'),
+          createRow('08 RigCheck', 'github.com/ArdaaaU/RigCheack (PC Builder & Supabase)'),
+          createRow('09 Cyber Shield', 'siberzorbalik.vercel.app (WCAG UI/UX)')
         );
       },
       exp: (block) => {
