@@ -157,7 +157,7 @@ function selectScenarioChoice(stepId, optionIndex) {
         'GSAP ScrollTrigger (pin + scrub) ile ΔZ 0.00 mm → 42.00 mm ekseninde parçalanan kuantum nöral çekirdek görünümü.'
       ],
       tags: ['Next.js 16', 'TypeScript', 'React Three Fiber', 'GLSL', 'GSAP ScrollTrigger', 'Tailwind CSS 4'],
-      liveUrl: null,
+      liveUrl: 'https://ardaaau.github.io/chronocraft-neural-chronograph/',
       githubUrl: 'https://github.com/ArdaaaU/chronocraft-neural-chronograph',
       codeFile: 'ChronoModel.tsx',
       codeSnippet: `// R3F useFrame içinde sıfır React state güncellemesiyle exploded-view Z ekseni ayrımı
@@ -528,7 +528,7 @@ vec3 dye(vec3 linCol, vec3 targetTint, float mixAmt, float emissiveMask, vec2 tU
       projects: (block) => {
         block.append(
           createRow('01 KYK Yemek', 'kykyemek.vercel.app (Mobil Öncelikli)', 'accent'),
-          createRow('02 ChronoCraft', 'github.com/ArdaaaU/chronocraft-neural-chronograph (R3F/GLSL)', 'accent'),
+          createRow('02 ChronoCraft', 'ardaaau.github.io/chronocraft-neural-chronograph (R3F/GLSL)', 'accent'),
           createRow('03 Valkyrie X-09', 'ardaaau.github.io/valkyrie-x09 (WebGL2 & GLSL)', 'accent'),
           createRow('04 CoreMax', 'coremaxtech.vercel.app (E-Ticaret Vitrini)'),
           createRow('05 My-PcWiki', 'ardaaau.github.io/my-pcwiki (Donanım Wiki)', 'accent'),
