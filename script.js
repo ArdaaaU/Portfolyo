@@ -217,6 +217,30 @@ function calculatePsuHeadroom({ cpuWatts, gpuWatts, drives, overclock }) {
   const multiplier = overclock ? 1.4 : 1.25;
   return Math.ceil((baseLoad * multiplier) / 50) * 50;
 }`
+    },
+    valkyrie: {
+      category: 'Grafik & Simülasyon · WebGL2 & GLSL',
+      title: 'Valkyrie X-09 — 6. Nesil Avcı Uçağı Vitrini',
+      summary:
+        'Sıfır derleme mimariyle özel WebGL2 FBM kontur shader\'ı, 2.5D pseudo-normal ışıklandırma, anlık lineer uzay RAM kaplama dönüşümü ve süpersonik scroll telemetrisi sunan sinematik web vitrini.',
+      role: 'GLSL ES 3.00 fragment shader yazımı, 2.5D ışıklandırma motoru, etkileşimli hotspot katmanı ve duyarlı arayüz tasarımı.',
+      highlights: [
+        'Three.js olmadan saf WebGL2 FBM domain-warped kontur shader\'ı (fwidth anti-aliasing, fare itme uM, scroll uS).',
+        'Luminance gradyanından pseudo-normal üreten 2.5D relighting, linear-space dye() kaplama değişimi ve 8×8 FBO ön ısıtma.',
+        'Projected DOM hotspot\'ları (.pf-taps) üzerinden AESA radar, kanopi, silah yuvası ve vektörel itki telemetri paneli.'
+      ],
+      tags: ['WebGL2', 'GLSL ES 3.00', 'Vanilla JS', 'Lenis', 'GitHub Pages'],
+      liveUrl: 'https://ardaaau.github.io/valkyrie-x09/',
+      githubUrl: 'https://github.com/ArdaaaU/valkyrie-x09',
+      codeFile: 'js/relight-gl.js',
+      codeSnippet: `// Linear-space RAM kaplama boyama (gölge & afterburner ışımalarını korur)
+vec3 dye(vec3 linCol, vec3 targetTint, float mixAmt, float emissiveMask, vec2 tUv) {
+  float y = luma(linCol);
+  vec2 centered = (tUv - vec2(0.5, 0.50)) * vec2(1.18, 1.04);
+  float jetRegion = 1.0 - smoothstep(0.45, 0.68, length(centered));
+  float bodyMask = smoothstep(0.025, 0.13, y) * (1.0 - emissiveMask) * (0.25 + 0.75 * jetRegion);
+  return mix(linCol, vec3(y) * targetTint * 2.55, mixAmt * bodyMask);
+}`
     }
   };
 
@@ -489,7 +513,7 @@ function calculatePsuHeadroom({ cpuWatts, gpuWatts, drives, overclock }) {
           createRow('Üniversite', 'Manisa Celal Bayar Üniv. (Web Tasarım)'),
           createRow('Temel', 'Çiğli BİST MTAL — C# / Java OOP'),
           createRow('Staj', 'Uniteks IT (Help Desk & Network)'),
-          createRow('Canlı Yayın', '8+ Vercel & GitHub Projesi', 'accent'),
+          createRow('Canlı Yayın', '9+ Vercel & GitHub Projesi', 'accent'),
           createRow('Konum', 'İzmir, Türkiye (Remote / Hibrit)')
         );
       },
@@ -510,7 +534,8 @@ function calculatePsuHeadroom({ cpuWatts, gpuWatts, drives, overclock }) {
           createRow('05 Turnuva', 'turnuvaagac.vercel.app (Supabase Realtime)'),
           createRow('06 ASCII Knight', 'ascii-knight.vercel.app (60 FPS Canvas & Audio)'),
           createRow('07 RigCheck', 'github.com/ArdaaaU/RigCheack (PC Builder & Supabase)'),
-          createRow('08 Cyber Shield', 'siberzorbalik.vercel.app (WCAG UI/UX)')
+          createRow('08 Cyber Shield', 'siberzorbalik.vercel.app (WCAG UI/UX)'),
+          createRow('09 Valkyrie X-09', 'ardaaau.github.io/valkyrie-x09 (WebGL2 & GLSL)', 'accent')
         );
       },
       exp: (block) => {
