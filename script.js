@@ -12,6 +12,32 @@
   const prefersReducedMotion = () => reducedMotionQuery.matches;
 
   const PROJECT_DATA = {
+    'kumo-sushi': {
+      category: 'Öne Çıkan · Grafik & Simülasyon',
+      title: 'KUMO SUSHI — 3D Dokunsal Menü',
+      summary:
+        'React Three Fiber, prosedürel 3D suşi tabakları, canlı ibreli mutfak terazisi, 3D pop-up menü kitabı ve lake bento paketleme finaline sahip dokunsal restoran menüsü.',
+      role: '3D sahne ve prosedürel doku tasarımı, Zustand tekil durum yönetimi, özel AI görsel üretimi ve duyarlı arayüz geliştirme.',
+      highlights: [
+        'Sürükle-döndür 3D hero suşi tabakları ve her komboda renk değiştiren stüdyo duvarı.',
+        '7 katmanlı patlatılmış Dragon Roll kulesi, canlı gram sayacı ve kefeye düşen parçalı 3D mutfak terazisi (otomatik kombo indirimi).',
+        'Kırmızı EKLENDİ hanko mühürlü pop-up menü kitabı, yırtılan fırsat afişleri, dalgalı mozaik galeri ve 3D bento paketleme finali.'
+      ],
+      tags: ['React 18', 'TypeScript', 'Three.js', 'React Three Fiber', 'Zustand', 'GitHub Pages'],
+      liveUrl: 'https://ardaaau.github.io/kumo-sushi-3d/',
+      githubUrl: 'https://github.com/ArdaaaU/kumo-sushi-3d',
+      codeFile: 'src/three/SushiMeshes.tsx',
+      codeSnippet: `// Canlı gramaja göre ibre döndüren ve kefeyi bastıran 3D mutfak terazisi
+useFrame((_, delta) => {
+  const ratio = Math.min(1, totalGrams / 1000);
+  panRef.current.position.y = THREE.MathUtils.lerp(
+    panRef.current.position.y, 1.48 - ratio * 0.24, Math.min(1, delta * 8)
+  );
+  needleRef.current.rotation.z = THREE.MathUtils.lerp(
+    needleRef.current.rotation.z, -ratio * Math.PI * 2, Math.min(1, delta * 6.5)
+  );
+});`
+    },
     turnuva: {
       category: 'Öne Çıkan · Web Uygulaması',
       title: 'Futbol Turnuva Ağacı & Canlı İstatistik',
