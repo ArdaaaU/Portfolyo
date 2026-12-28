@@ -244,6 +244,29 @@ function calculatePsuHeadroom({ cpuWatts, gpuWatts, drives, overclock }) {
   return Math.ceil((baseLoad * multiplier) / 50) * 50;
 }`
     },
+    rosso485: {
+      category: 'UI/UX & Vitrin · WebGL2 Scroll',
+      title: 'ROSSO 485 — Sinematik Pizza Menüsü',
+      summary:
+        'React veya Three.js olmadan sıfır derleme mimariyle geliştirilen; özel WebGL2 FBM kontur shader\'ı, 380vh scroll sahnesi, dinamik 6 pizza teması ve 3 adımlı rezervasyon akışı sunan restoran vitrini.',
+      role: 'Sanat yönetimi, özel stüdyo görsel üretimi, WebGL2 shader yazımı, scroll koreografisi ve etkileşimli menü/sepet geliştirme.',
+      highlights: [
+        'fwidth anti-aliasing, fare itme alanı (uMouse), scroll drift (uScroll) ve 8×8 FBO ön ısıtmalı saf WebGL2 GLSL ES 3.00 kontur shader\'ı.',
+        '6 imza pizza arasında anlık data-theme renk geçişi, 32/38 CM boyut seçimi, projected .pf-taps malzeme pinleri ve 2D köz/un parçacık katmanı.',
+        'Yuvarlatılmış sıcak kağıt menü katmanı, kategori filtreleme, localStorage destekli cam efektli sepet çekmecesi ve 3 adımlı rezervasyon formu.'
+      ],
+      tags: ['WebGL2', 'GLSL ES 3.00', 'GSAP ScrollTrigger', 'Lenis', 'Vanilla JS', 'GitHub Pages'],
+      liveUrl: 'https://ardaaau.github.io/rosso-485/',
+      githubUrl: 'https://github.com/ArdaaaU/rosso-485',
+      codeFile: 'js/webgl-backdrop.js',
+      codeSnippet: `// Anti-aliased 3D FBM domain-warped contour lines via fwidth()
+float warp = fbm(q + vec3(0.0, 1.8, t * 0.5));
+float field = fbm(q + vec3(warp * 1.15, -warp * 0.85, t * 0.35));
+float level = field * 13.0;
+float distToLine = abs(fract(level - 0.5) - 0.5);
+float aa = max(fwidth(level), 0.0001);
+float line = 1.0 - smoothstep(0.0, aa * 1.35, distToLine);`
+    },
     valkyrie: {
       category: 'Grafik & Simülasyon · WebGL2 & GLSL',
       title: 'Valkyrie X-09 — 6. Nesil Avcı Uçağı Vitrini',
@@ -539,7 +562,7 @@ vec3 dye(vec3 linCol, vec3 targetTint, float mixAmt, float emissiveMask, vec2 tU
           createRow('Üniversite', 'Manisa Celal Bayar Üniv. (Web Tasarım)'),
           createRow('Temel', 'Çiğli BİST MTAL — C# / Java OOP'),
           createRow('Staj', 'Uniteks IT (Help Desk & Network)'),
-          createRow('Canlı Yayın', '9+ Vercel & GitHub Projesi', 'accent'),
+          createRow('Canlı Yayın', '10+ Vercel & GitHub Projesi', 'accent'),
           createRow('Konum', 'İzmir, Türkiye (Remote / Hibrit)')
         );
       },
@@ -556,12 +579,13 @@ vec3 dye(vec3 linCol, vec3 targetTint, float mixAmt, float emissiveMask, vec2 tU
           createRow('01 KYK Yemek', 'kykyemek.vercel.app (Mobil Öncelikli)', 'accent'),
           createRow('02 ChronoCraft', 'ardaaau.github.io/chronocraft-neural-chronograph (R3F/GLSL)', 'accent'),
           createRow('03 Valkyrie X-09', 'ardaaau.github.io/valkyrie-x09 (WebGL2 & GLSL)', 'accent'),
-          createRow('04 CoreMax', 'coremaxtech.vercel.app (E-Ticaret Vitrini)'),
-          createRow('05 My-PcWiki', 'ardaaau.github.io/my-pcwiki (Donanım Wiki)', 'accent'),
-          createRow('06 Turnuva', 'turnuvaagac.vercel.app (Supabase Realtime)'),
-          createRow('07 ASCII Knight', 'ascii-knight.vercel.app (60 FPS Canvas & Audio)'),
-          createRow('08 RigCheck', 'github.com/ArdaaaU/RigCheack (PC Builder & Supabase)'),
-          createRow('09 Cyber Shield', 'siberzorbalik.vercel.app (WCAG UI/UX)')
+          createRow('04 ROSSO 485', 'ardaaau.github.io/rosso-485 (Sinematik Pizza Menü)', 'accent'),
+          createRow('05 CoreMax', 'coremaxtech.vercel.app (E-Ticaret Vitrini)'),
+          createRow('06 My-PcWiki', 'ardaaau.github.io/my-pcwiki (Donanım Wiki)', 'accent'),
+          createRow('07 Turnuva', 'turnuvaagac.vercel.app (Supabase Realtime)'),
+          createRow('08 ASCII Knight', 'ascii-knight.vercel.app (60 FPS Canvas & Audio)'),
+          createRow('09 RigCheck', 'github.com/ArdaaaU/RigCheack (PC Builder & Supabase)'),
+          createRow('10 Cyber Shield', 'siberzorbalik.vercel.app (WCAG UI/UX)')
         );
       },
       exp: (block) => {
